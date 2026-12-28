@@ -14,21 +14,22 @@ label{font-size:14px;font-weight:600}input,select{width:100%;box-sizing:border-b
 <label class="full" id="codeBox">รหัสทีม<input id="code" type="password" autocomplete="current-password" required></label>
 <label>เพศ<select id="sex"><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
 <label>อาชีพ<select id="job"><option value="1">ขั้น 1-2</option><option value="3">ขั้น 3-4</option></select></label>
-<label>อายุ (ปี)<input id="age" type="number" min="10" max="70" inputmode="numeric" required></label>
-<label>กับอีก (เดือน)<input id="mon" type="number" min="0" max="11" value="0" inputmode="numeric"></label>
+<div class="full" style="font-size:14px;font-weight:600">วันเดือนปีเกิด<div style="display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:8px"><select id="bd" aria-label="วันเกิด"></select><select id="bm" aria-label="เดือนเกิด"></select><select id="by" aria-label="ปีเกิด (พ.ศ.)"></select></div><div id="ageInfo" style="margin-top:6px;color:#006db6"></div></div>
 <label>OPD (บาท/ครั้ง)<select id="opd"></select></label>
 <label>ชดเชยนอน รพ. (บาท/วัน)<select id="hb"></select></label>
 <label class="full">โรคร้าย CI48<select id="ci"></select></label>
-<div class="full" style="font-size:14px;font-weight:600">แผนที่จะแสดงในแผ่น<div style="display:flex;gap:16px;margin-top:6px;font-weight:400">
-<label><input type="checkbox" name="plan" id="pA" value="1" checked style="width:auto"> A 1 ล้าน</label><label><input type="checkbox" name="plan" id="pB" value="2" checked style="width:auto"> B 8 ล้าน</label><label><input type="checkbox" name="plan" id="pC" value="3" checked style="width:auto"> C 15 ล้าน</label></div></div>
+<label class="full">แบบฟอร์ม<select id="form">
+<option value="1">1. แผนมาตรฐาน (HS/8m/80m)</option><option value="2" selected>2. แผนเหมาจ่ายมาตรฐาน (1/8/15)</option><option value="3">3. แผนเฟิร์สคลาส (60/80/100/120)</option><option value="4">4. แผนยอดนิยม (8/15/60/80)</option></select></label>
+<div class="full" style="font-size:14px;font-weight:600">แผนที่จะแสดงในแผ่น<div id="planBox" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-weight:400"></div></div>
+<label class="full" id="hsBox" hidden>HS ค่าห้อง/วัน<select id="hsLevel"><option value="1500">1,500</option><option value="2500">2,500</option><option value="3500">3,500</option><option value="4500">4,500</option></select></label>
 <button class="full">ทำภาพข้อเสนอ</button>
 </form>
 <div id="err"></div><div id="msg"></div><div id="out"></div>
 </main>
 <script>
-const DATA={"salt":"bqpvTtQuArUvRHzjzkQxGg==","iv":"4QpKIJDbyOTxgEDQ","iter":600000,"ct":"PrntXuaj074/qf6pFMOpOtkh8iDHbu6qjeyUkl3CkDWxo+IyhZBKM1HLgsWYup6hiJWixPclIl+QVUZ3urTnvztpCe8wYZ3wOMaqDt8C+zYq4VCgWmUJvyH1wKfLK383Iwdm254YPj/FyKEaTO/mh52izxc6GzSCOfwvg4SpGXwbo/zy+z5B+Q8lPKyPYx0SPedX+3DcI2G8cFAbr/i9GmSqMK2rfxK/J6zVr5AHaV3djgIxhM1Ru8C/oNWQ4vhCAtxuz33B3j9pwXOBwcN85RC3YMSP7lORfhSFIG1aRDNpFikEkExD5LTkRh5W235tqaMSk0q4msGz53p+IVti6l6JiWHQkj/CQ8AGcMevYCiicFacoMilpyPxPavCPcFqBtmGSGcCPR7KSKzIjvRPFfykvCIAqSWMyrFbgxk/9G447gPMvF+sCxDCTw22g+zvlWrMwUdSGkC8dY77jXqOv0Bir4M645tokxJaL9XWbDwGz72qMlDsAc+6+Yv0uJeclRIba1+zAS5G1VGuM9Z0eG3WXe6S5jtjxyOFwWqTrbXE4O7Waz9waQvneyB7Dbg93vWsW8ZEKKHGadEChd3tdZ3RKwtfEFcXPrr5iGD36DTzjyRzNh+Ki6cCdtgLhCs5/aDRr+1h4t4Sracc2YtyLCOZQhAcWqOF/DoBihI8EIbgpTV/Xgh9N5Y3hKVsms/7HYEZOLW16EMj0qq0G4f/zfw6n1cDemUPjnzgGHS8NzF0NoHAf0T4scGq/FQffZTJ5zIdDyE9xrBPAHZJ5MlsJ9fSK7N20aOPqf/kj6PSupszIDqEZZFZj7DVaQpF0xwW8H0FbY/x2KetQnUVhwm8fBZWLkDdQeUW1acOSKlKDTHYp+/ZHn1eWFbjfGnmrKJA5mpQ0d/22/b0/0Cj1aYcPGSw+Jmxs7mi7XyfyH8snCXj2tvYayucLONmwFxrdcDwwZBL26z8ifzE9EjzD3Of+HoHgJU/7P5sM10+EQOfLVSlV/v/936f8gxa5JEHG6mdZdiMs9/8KQ3N/Bma1av0O5eTg6URd/fx1MRqGX8F7GJ61SldB38g9UPUHqUfagmLEvxPZBnIuJGQtUYKXWL3TU5sunuJNNF9roF3b3hm1IBVqN9Gditgp3dB8VFNxaDkOZqiTNTE7ITRcxet8UqU2Q7nVtoScumxHN0oijeXK3iQi4gOqfvfLAHM05DSR2kuPux/HOvjgMwZBifGFV049jj4epbeGNmDD9Ee1KYmWosUDcpxFvFnr6MF7XfWO5mBiOOr1isWgKNapY/ICNyYoLUUdMwm9XBK97b0Oig4nwDgZW+Lqn1/OLjHXsAz6sy4fsehi8IV3ENk2Lwt+LI6fqpPcuM3gBNtYNMMG+Hhx48766fRd75e39br9VWNtR6vCFezgTTAIoaKOzEHV74VWs9KWD/a497us+f7roCyxG5jPXdE1EM+2pmK41XxQeJ5XrC7gtjfnDV+lcXh/HqgfoUYOuFEg535SxnbCLQxnOD07SZJ+8jR0vREG5gG2h9CUyOx10MLEDarj9ARNbyRx50PtpSCeE8gfx9ZA/5epigfHQPxZsgpfk5Foas9vVMghnJxUAaDaJkZB9GyXajmTs2lFElXcrercJqqFaH1YE2vGO6MnXY5U8mE6CUa+AZ3Z6kIU4/22HBf6qHYU+j4s1cDHr9L1mY62z2MYSmZdX9kgAqefoc7bdG5pZyH9Vzsld+zC2lbbiKQflFcF1I9lqoNVDPteN+x1ES+x4U7JzhoOd7ZJmOZdZrajy1vp4cvphDNJAVYf0rPn+3IZpk+9gjyLzi6Ijdj9s/mu3zB74jNXw77sJ4V/c5/m2vSnWoEpqiYrxT8KJR4WOCgDQCnAoFpzNvw21obXHrUiRK8TJMRYyK0NSCyNyr6wgW3atgL0QpzMD0XdlZWNjD45L1R/J4ZQrgA3zAHFabOb7UzYtFubLMzNUfvmdW3Hebog6dnrfWC+kF3vw=="};
+const DATA={"salt":"dQGaUMKF9kt2axLe1OktkA==","iv":"GInofbmwDcenjY/3","iter":600000,"ct":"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"};
 const $=id=>document.getElementById(id);
-for(const [id,l] of [["opd",["500","600","700","800","900","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["hb",["500","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["ci",["500,000","1,000,000","2,000,000","3,000,000"]]])
+for(const [id,l] of [["opd",["500","600","700","800","900","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["hb",["500","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["ci",Array.from({length:50},(_,i)=>((i+1)*100000).toLocaleString('en-US'))]])
  $(id).innerHTML='<option value="-">ไม่เอา</option>'+l.map(v=>`<option>${v}</option>`).join('');
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function rates(code){
@@ -111,22 +112,135 @@ let saved='';
 try{saved=new URLSearchParams(location.hash.slice(1)).get('k')||localStorage.getItem('nongCode')||''}catch{}
 function askCode(ask){$('codeBox').hidden=!ask;$('code').required=ask}
 if(saved)askCode(false);
+// birth date -> insurance age (more than 6 months past the birthday counts as the next year)
+const MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const opts=(first,list)=>`<option value="">${first}</option>`+list.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+const thisYear=new Date().getFullYear();
+$('bd').innerHTML=opts('วัน',Array.from({length:31},(_,i)=>[i+1,i+1]));
+$('bm').innerHTML=opts('เดือน',MONTHS.map((m,i)=>[i+1,m]));
+$('by').innerHTML=opts('ปี พ.ศ.',Array.from({length:90},(_,i)=>[thisYear-i,thisYear-i+543]));
+function insAge(today=new Date()){
+ const d=+$('bd').value,m=+$('bm').value,y=+$('by').value;
+ if(!d||!m||!y)return null;
+ const born=new Date(y,m-1,d),now=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+ if(born.getDate()!==d||born>now)return null;
+ let months=(now.getFullYear()-y)*12+now.getMonth()-(m-1);
+ // month anniversary, clamped to the end of short months
+ const at=n=>new Date(y,m-1+n,Math.min(d,new Date(y,m+n,0).getDate()));
+ if(at(months)>now)months--;
+ const years=Math.floor(months/12),rest=months%12,days=Math.round((now-at(months))/864e5);
+ return {years,months:rest,age:years+(rest>6||(rest===6&&days>0)?1:0)};
+}
+const showAge=()=>{const a=insAge();$('ageInfo').textContent=a?`อายุ ${a.years} ปี ${a.months} เดือน → อายุประกัน ${a.age} ปี`:''};
+for(const id of ['bd','bm','by'])$(id).onchange=showAge;
+
+// plan catalogue. Benefits: binder PDF p.52 (HS) and p.128-130 (all others)
+const PAY="จ่ายตามจริง",BUY="เลือกซื้อเพิ่มได้";
+const FORMS={1:{name:"แผนมาตรฐาน",ids:['hs','dc8','pl80']},2:{name:"แผนเหมาจ่ายมาตรฐาน",ids:['sabai','dc8','dc15']},
+ 3:{name:"แผนเฟิร์สคลาส",ids:['fc60','pl80','bp100','fc120']},4:{name:"แผนยอดนิยม",ids:['dc8','dc15','fc60','pl80']}};
+const NAMES={sabai:'สบายกระเป๋า 1 ล้าน',hs:'เอชเอส (HS)',dc8:'ดับเบิล แคร์ 8 ล้าน',dc15:'ดับเบิล แคร์ 15 ล้าน',pl80:'แพลทินัม 80 ล้าน',bp100:'บียอนด์ แพลทินัม 100 ล้าน',fc60:'เฟิร์สคลาส 60 ล้าน',fc120:'เฟิร์สคลาส 120 ล้าน'};
+function health(R,id,sex,age,level){
+ if(id==='sabai')return age>=70?null:band(R.sk[sex],age);
+ if(id==='dc8')return band(R.dc[sex],age)[0];
+ if(id==='dc15')return band(R.dc[sex],age)[1];
+ if(id==='hs')return band(R.hs[sex][level],age);
+ return band(R[id][sex],age);
+}
+function plan(id,level){
+ const dc=(limit,room,doc,home,check)=>({limit,area:"ทุก รพ. ในไทย",room,nurse:PAY,icu:PAY,doc,home,other:PAY,surgery:PAY,diag:PAY,accident:PAY,chemo:PAY,minor:PAY,ambulance:PAY,
+  follow:PAY+" ≤2 ครั้ง",opd:null,mind:"-",birth:"-",dental:"-",vision:"-",check:check+" / ปี",vaccine:check+" / ปี"});
+ const top=(limit,room,area,x)=>({limit,area,room,nurse:PAY,icu:PAY,doc:PAY,home:PAY,other:PAY,surgery:PAY,diag:PAY,accident:PAY,chemo:PAY,minor:PAY,ambulance:PAY,follow:PAY,...x});
+ const th="ไทย + รพ.ที่กำหนดในกัมพูชา",bdms="เฉพาะเครือ BDMS ไทย/กัมพูชา";
+ const full=(mind,check,vaccine)=>({opd:PAY+" (30 ครั้ง/ปี)",mind,birth:"200,000 / แทรกซ้อน 400,000",dental:"100,000 (80%)",vision:"15,000 (80%)",check:check+" / ปี",vaccine:vaccine+" / ปี"});
+ const addon=(mind,dental)=>({opd:BUY,mind,birth:"-",dental:BUY+" "+dental,vision:"-",check:BUY+" 15,000",vaccine:BUY+" 50,000"});
+ let p;
+ if(id==='dc8')p=dc("8 ล้านบาท / ปี","3,000","2,000","20,000","1,000");
+ else if(id==='dc15')p=dc("15 ล้านบาท / ปี","6,000","4,000","30,000","2,500");
+ else if(id==='pl80')p=top("80 ล้านบาท / ปี","10,000",th,addon("400,000 ตลอดสัญญา","50,000"));
+ else if(id==='bp100')p=top("100 ล้านบาท / ปี","15,000",th,full("500,000 ตลอดสัญญา","20,000","80,000"));
+ else if(id==='fc60')p=top("60 ล้านบาท / ปี","9,000",bdms,addon("400,000 ตลอดสัญญา","45,000"));
+ else if(id==='fc120')p=top("120 ล้านบาท / ปี","20,000",bdms,full("500,000 ตลอดสัญญา","30,000","80,000"));
+ else{const i=['1500','2500','3500','4500'].indexOf(level),g=a=>a[i];
+  p={limit:g(["418,000","591,000","764,000","968,000"])+" / ครั้ง",area:"ทั่วโลก",room:g(["1,500","2,500","3,500","4,500"]),nurse:"รวมในค่ารักษาอื่น",icu:g(["4,500","7,500","10,500","13,500"]),
+  doc:g(["800","1,000","1,000","1,500"]),home:"รวมในค่ารักษาอื่น",other:g(["20,000","25,000","35,000","45,000"]),
+  surgery:g(["10,000","12,000","15,000","17,000"])+" / แพทย์ "+g(["100,000","120,000","150,000","170,000"]),diag:g(["4,000","5,000","6,000","7,000"]),
+  accident:g(["6,000","8,000","10,000","12,000"]),chemo:"ไม่ระบุ",minor:g(["20,000","24,000","30,000","34,000"]),ambulance:g(["2,000","3,000","3,000","3,000"]),
+  follow:"-",opd:null,mind:"-",birth:"-",dental:"-",vision:"-",check:"-",vaccine:"-"};
+ }
+ p.id=id;p.name=NAMES[id];return p;
+}
+// sheet for forms 1, 3, 4: same look as the 1/8/15 sheet, equal neighbours are merged
+function drawForm(title,sexCode,age,opd,hb,ci,plans,prem){
+ const blue='#006DB6',lab1='#A6C9E8',lab2='#DCE7F5',green='#C5E0B4',ink='#14263C',red='#B5172B',lineC='#52657A',white='#FFFFFF';
+ const W=1600,x0=32,xv=496,x3=1568,cw=(x3-xv)/plans.length,ops=[],borders=[];let g,y=124,odd=0;
+ const font='-apple-system, BlinkMacSystemFont, "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif';
+ function text(s,x,yy,w,h,size,color,weight=500,center=true){
+  g.fillStyle=color;let z=size;g.font=`${weight} ${z}px ${font}`;
+  while(g.measureText(s).width>w&&z>10){z--;g.font=`${weight} ${z}px ${font}`}
+  g.textBaseline='middle';g.textAlign=center?'center':'left';g.fillText(s,center?x+w/2:x,yy+h/2);
+ }
+ function cell(x,yy,w,h,fill){ops.push(()=>{g.fillStyle=fill;g.fillRect(x,yy,w,h)});borders.push([x,yy,w,h])}
+ function band_(s){const t=y;cell(x0,t,x3-x0,52,blue);ops.push(()=>text(s,x0,t,x3-x0,52,28,white,700));y+=52}
+ function row(label,values,h=56,fill,size=25,weight=500){
+  const t=y,bg=fill||(odd++%2?lab2:lab1);cell(x0,t,xv-x0,h,bg);ops.push(()=>text(label,x0+12,t,xv-x0-18,h,25,ink,600,false));
+  for(let i=0,j;i<values.length;i=j){for(j=i+1;j<values.length&&values[j]===values[i];j++);
+   const x=xv+i*cw,w=(j-i)*cw,v=values[i];cell(x,t,w,h,fill||white);ops.push(()=>text(v,x+8,t,w-16,h,size,ink,weight))}
+  y+=h;
+ }
+ const f=k=>plans.map(p=>p[k]),same=v=>plans.map(()=>v);
+ ops.push(()=>{text(`ข้อเสนอประกันสุขภาพ   •   ${sexCode==="M"?"ชาย":"หญิง"} อายุ ${age} ปี`,0,18,W,56,40,ink,700);
+  text(`${sexCode}${age}   •   ${title}`,0,76,W,34,23,ink,400)});
+ band_("ตารางเปรียบเทียบผลประโยชน์  •  สัญญาหลัก 99/20  •  หน่วยเป็นบาท");
+ row("แผนสุขภาพ",f('name'),64,null,27,700);
+ row("วงเงินค่ารักษาสูงสุด",f('limit'));row("พื้นที่คุ้มครอง",f('area'));row("ทุนประกันชีวิตที่ขอ",same("200,000"));
+ band_("ผลประโยชน์ผู้ป่วยใน");
+ row("ค่าห้องและค่าอาหาร / วัน",f('room'));row("ค่าบริการพยาบาล",f('nurse'));row("ค่าห้อง ICU / วัน",f('icu'));row("ค่าแพทย์เยี่ยมไข้ / วัน",f('doc'));
+ row("ค่ายากลับบ้าน",f('home'));row("ค่ารักษาพยาบาลอื่น",f('other'));row("ค่าผ่าตัด",f('surgery'));
+ band_("ผลประโยชน์ผู้ป่วยนอก");
+ row("OPD ทั่วไป / ครั้ง",plans.map(p=>p.opd??opd));row("ตรวจวินิจฉัยก่อน-หลังนอน รพ.",f('diag'));row("ติดตามอาการหลังออกจาก รพ.",f('follow'));
+ row("อุบัติเหตุภายใน 24 ชั่วโมง",f('accident'));row("เคมีบำบัด ล้างไต ฉายแสง",f('chemo'));row("ผ่าตัดเล็ก",f('minor'));row("รถพยาบาลฉุกเฉิน",f('ambulance'));
+ band_("ผลประโยชน์อื่น");
+ row("โรคทางจิตเวช",f('mind'));row("คลอดบุตร",f('birth'));row("ทันตกรรม / ปี",f('dental'));row("สายตา / ปี",f('vision'));
+ row("ตรวจสุขภาพ",f('check'));row("วัคซีน",f('vaccine'));
+ row("HB • ชดเชยนอน รพ. / วัน",same(hb));row("CI48 • ชดเชยโรคร้ายแรง",same(ci));
+ row("เบี้ยประกันที่ต้องชำระ (บาท/ปี)",prem,86,green,30,700);
+ const noteY=y+14;
+ ops.push(()=>{text("* เบี้ยประกันสุขภาพสามารถปรับเบี้ยได้ตามเกณฑ์อายุ  •  รายการ \"เลือกซื้อเพิ่มได้\" ยังไม่รวมในเบี้ย",0,noteY,W,34,23,red,400);
+  text("วัคซีน ตรวจสุขภาพ ทันตกรรม สายตา คลอดบุตร จิตเวช มีระยะรอคอย โปรดดูเงื่อนไขกรมธรรม์",0,noteY+34,W,34,21,red,400)});
+ const c=document.createElement('canvas');c.width=W;c.height=Math.floor(noteY+88);g=c.getContext('2d');
+ g.fillStyle=white;g.fillRect(0,0,W,c.height);ops.forEach(o=>o());
+ g.fillStyle=lineC;for(const [x,yy,w,h] of borders){g.fillRect(x-1,yy-1,w+2,2);g.fillRect(x-1,yy+h-1,w+2,2);g.fillRect(x-1,yy-1,2,h+2);g.fillRect(x+w-1,yy-1,2,h+2)}
+ return c;
+}
+function showForm(){
+ const ids=FORMS[$('form').value].ids;
+ $('planBox').innerHTML=ids.map(id=>`<label><input type="checkbox" id="p_${id}" checked style="width:auto"> ${NAMES[id]}</label>`).join('');
+ $('hsBox').hidden=!ids.includes('hs');
+}
+$('form').onchange=showForm;
+if(!$('form').value)$('form').value="2";
+showForm();
 $('f').onsubmit=async e=>{
  e.preventDefault();$('err').textContent='';$('msg').textContent='';$('out').innerHTML='';
- const sex=$('sex').value,mon=+$('mon').value||0,age=Math.floor(+$('age').value)+(mon>6?1:0);
- const plans=[['pA',1],['pB',2],['pC',3]].filter(p=>$(p[0]).checked).map(p=>p[1]);
- if(!plans.length){$('err').textContent="เลือกอย่างน้อย 1 แผน";return}
+ const sex=$('sex').value,form=$('form').value,info=insAge();
+ if(!info){$('err').textContent="เลือกวันเดือนปีเกิดให้ครบและถูกต้อง";return}
+ const age=info.age,ids=FORMS[form].ids.filter(id=>$('p_'+id).checked);
+ if(!ids.length){$('err').textContent="เลือกอย่างน้อย 1 แผน";return}
  if(age<11||age>70){$('err').textContent=`อายุประกัน ${age} ปี อยู่นอกเกณฑ์ 11-70 ปี ไม่ออกข้อเสนอ`;return}
  if($('job').value!=="1"){$('err').textContent="อาชีพขั้น 3-4 ยังไม่เปิดบริการ กรุณาติดต่อคุณไอซ์";return}
  const used=(saved||$('code').value).trim().toUpperCase();
  let R;try{R=await rates(used)}catch{$('err').textContent="รหัสทีมไม่ถูกต้อง";saved='';try{localStorage.removeItem('nongCode')}catch{}askCode(true);return}
  try{localStorage.setItem('nongCode',used)}catch{}
  const opd=$('opd').value,hb=$('hb').value,ci=$('ci').value,extra=[opd,hb,ci].some(x=>x!=="-");
- const prem=extra?["","",""]:premiums(R,sex,age);
- const url=draw(sex,age,opd,hb,ci,prem,plans).toDataURL('image/jpeg',0.95);
+ const level=$('hsLevel').value,main=Math.round(R.main[sex][age-11]*200);
+ const prem=ids.map(id=>{if(extra)return "";const h=health(R,id,sex,age,level);return h==null?"":(main+h).toLocaleString('en-US')});
+ let canvas;
+ if(form==="2"){const n={sabai:1,dc8:2,dc15:3},all=["","",""];ids.forEach((id,i)=>all[n[id]-1]=prem[i]);canvas=draw(sex,age,opd,hb,ci,all,ids.map(id=>n[id]))}
+ else canvas=drawForm(FORMS[form].name,sex,age,opd,hb,ci,ids.map(id=>plan(id,level)),prem);
+ const url=canvas.toDataURL('image/jpeg',0.95);
  $('msg').textContent=[`อายุประกัน ${age} ปี`,
   extra?"เลือกสัญญาเพิ่มเติม จึงเว้นช่องเบี้ยรวมไว้ ติดต่อคุณไอซ์เพื่อรับยอดรวม":"เบี้ยอ้างอิง: สัญญาหลักจากเอกสาร A99/20 (ต.ค. 2026) สุขภาพจากแฟ้มขายปี 2024",
-  (!extra&&age>=70&&plans.includes(1))?"แผน A อายุ 70 รับเฉพาะต่ออายุ จึงเว้นว่าง":"",
+  (!extra&&prem.includes(""))?"ช่องเบี้ยที่ว่าง: เอกสารไม่ยืนยันตัวเลข หรืออายุนี้รับเฉพาะต่ออายุ ติดต่อคุณไอซ์":"",
   "ต้องเทียบใบเสนอราคาบริษัทก่อนเสนอลูกค้า"].filter(Boolean).join('\n');
  $('out').innerHTML=`<a class="btn" download="${sex}${age}.jpg" href="${url}">ดาวน์โหลด JPG</a><img alt="ภาพข้อเสนอ" src="${url}">`;
 };
