@@ -11,7 +11,7 @@ label{font-size:14px;font-weight:600}input,select{width:100%;box-sizing:border-b
 <h1>น้องข้อเสนอ</h1><p>เหมาจ่าย 1 / 8 / 15 ล้าน • สัญญาหลัก 99/20 ทุน 200,000</p>
 <p style="font-size:13px;color:#b5172b">ไม่ต้องกรอกชื่อหรือข้อมูลลูกค้า</p>
 <form id="f">
-<label class="full">รหัสทีม<input id="code" type="password" autocomplete="current-password" required></label>
+<label class="full" id="codeBox">รหัสทีม<input id="code" type="password" autocomplete="current-password" required></label>
 <label>เพศ<select id="sex"><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
 <label>อาชีพ<select id="job"><option value="1">ขั้น 1-2</option><option value="3">ขั้น 3-4</option></select></label>
 <label>อายุ (ปี)<input id="age" type="number" min="10" max="70" inputmode="numeric" required></label>
@@ -26,7 +26,7 @@ label{font-size:14px;font-weight:600}input,select{width:100%;box-sizing:border-b
 <div id="err"></div><div id="msg"></div><div id="out"></div>
 </main>
 <script>
-const DATA={"salt":"QvUkQSPMLNM43zWJ/x7gEA==","iv":"0OlNHSCKwf/8wmEz","iter":600000,"ct":"nrBU8zRj/TxHAV+NvVBo9hoaI50GdanuihsoSLtvI3DcLbhtydbow/rs9M/qlzWQqTSQulN15GFT8xsaa13k0eq+yf5JlLNRxmx72uzN8Fe1hF91DNI39Yl1CIKS3pzwYx2NWKkjTv1B5KE5tzDj36LVh4MuYHWzYn6SMLLA4nnKX6kkfVYCccKq8nu95Lb7s+26LOEGfnwhngP9HGpoa8Vb97PK2JL6OryBp6anDUpkrOJ1qquCT+43KwfIC4CgxeOOxmJAFGlabIJ28LpsCQYIVVgYJFVSl7p9SKlff25R7M08kR/ulOEaLt+A85G6B5KQCb3hrYcjWL0iPgPicbhjhwCJEB16+oc+geiod8vtLBlM44TZ/1/3C8+fuGBN8SexVNgtQ3OP5/NCE5UAvovRGCuC90TZX8ovnOEVkEzDFoQ8j63CREKotFIwQKTM5StokWXqK49QrS7D6M/xFA2RFUxo23sW/3fnt5AOHxqbcWF2NEqFopZxtHeRlcdIhwilKA3xHhr+7UQCEKFH70Iqoub7rfH9o89i13+WGylcPpws0EDEAZF2g0yQ2OfFrwyqW7pkqD0yw+dke1vnm/rVrPqz7l/255r0WaxyAXTwRHymZ8d91LhPop9DpRQ6Q/eisHlegWtyxwiKH8Qu2CKoriTzAs842Q3wVxiO2YbntxKNpSWIhJKJHKJ9sWIhwnQd6Xhl6EGYdUmocjjiXygVfqpVvwpTFt3NqdoCPSxIgVjApCh9mHwFz/tdXwKb1w2F3RYlUfUfPIWwz8U2vHDfpyDtNsYpG8g+i/tCJ3DkO3vzGbXUlPTiWaUWK4lpTC9sVlvHmHJJkwq3via8eAp4n/HB3Cl1HkwxaCh2zeV4Zj/Q60K07kfbbjEv49GcC99TawufAN1yI0OUs5VSEBg5rJrGAV+Qi2tVSEb7NHHAxvDIUbKCiSDfQLwe1xfc8TYQZxDIY6aWv555Wd4VZhpDZp2BI1yWFBO1c7pispTAYPeq6TN2ItvnU5iRdMhmd3U5SxYqMjKSTwAGl9bwEVAbJa/iB3CQSku7NfwPC6ctdJdzex459GgSqTdhPPqbxjzfTnsbk42+EEYZbd7833Pv0G5LcuKCYq5Yf1Ce6CWJAzWEyeUN7BW3jVQCqEk6HpDOTqJCDGKvIIXchM1SD66qlFycayKS5n9ryRwmrRu1yi8ubz3Onp3wpYlx2HjE/49fsqTY42NRZLNjtGs4RsPhwknlOic8fTj2bUeTOTmi3ZGOGZstbsgbVwiO9EWVXVIXWSEktXPO4xoQgrCAj+LEv7XeDomDwtBhcydXL8rFYhzJaVG3CRtQ1r0WUm50HNb1DQP/QlOAxk1Dfkf8OrCsYLZ0hw+ZuoIwPR2N2s8Evp3Vb7gN5BAVHZ8h6QY2XvhSAr1C0rJJ/tgOOlcgwEOec+0hFOWGIhZK54WA7vsUmGaUFR9iX/ytPQgP43jhfVhs3+qs8sbYkJI3jlx9nirWp7XB+hdd0w4ZGb/gAZWYbQR8s8jUvVMcfCLSwuIgBzkUAwNccWy2MlX4FGBJOT8OK4Se/zEAUQmNm4pY2HKTZDxiLwDEn0FTCe+j0BWMoi1hB/xwgq8whmIwvDsWee/tcbzw9yNKwnYrnMljTxGoQN9esUAECDfgNb0S70YfEYVCiBN4qZLwcmDEwVLiKv8UQIrU0YRmyTevnQStdvxGfNaKe2YpQ8wOWuXY56kAmQNn1QR0RZ4BLuVvXXlauGtvvZU1UDhLZ1nG8VfcEHjfD2OwDkBMgB8cfGuez0dJNIRROwu3jR9XLhMfevsKBPObgqPwQCycPKXaaTQShGPtkZTmyB35rSr4isKvVq6mXjcdgdOSzVYTlU7S6J796zEgDuEhjk/YvZkq0iNv8U2k47tNQQSyg0/+c4l5mQK9wQ4oL76OPnL5Xh3QgP/HVK0d9e3NRgacgqX/DPKnoTy+wp8so5pcASr+XCX7gGPv3XIsVBXLmA=="};
+const DATA={"salt":"bqpvTtQuArUvRHzjzkQxGg==","iv":"4QpKIJDbyOTxgEDQ","iter":600000,"ct":"PrntXuaj074/qf6pFMOpOtkh8iDHbu6qjeyUkl3CkDWxo+IyhZBKM1HLgsWYup6hiJWixPclIl+QVUZ3urTnvztpCe8wYZ3wOMaqDt8C+zYq4VCgWmUJvyH1wKfLK383Iwdm254YPj/FyKEaTO/mh52izxc6GzSCOfwvg4SpGXwbo/zy+z5B+Q8lPKyPYx0SPedX+3DcI2G8cFAbr/i9GmSqMK2rfxK/J6zVr5AHaV3djgIxhM1Ru8C/oNWQ4vhCAtxuz33B3j9pwXOBwcN85RC3YMSP7lORfhSFIG1aRDNpFikEkExD5LTkRh5W235tqaMSk0q4msGz53p+IVti6l6JiWHQkj/CQ8AGcMevYCiicFacoMilpyPxPavCPcFqBtmGSGcCPR7KSKzIjvRPFfykvCIAqSWMyrFbgxk/9G447gPMvF+sCxDCTw22g+zvlWrMwUdSGkC8dY77jXqOv0Bir4M645tokxJaL9XWbDwGz72qMlDsAc+6+Yv0uJeclRIba1+zAS5G1VGuM9Z0eG3WXe6S5jtjxyOFwWqTrbXE4O7Waz9waQvneyB7Dbg93vWsW8ZEKKHGadEChd3tdZ3RKwtfEFcXPrr5iGD36DTzjyRzNh+Ki6cCdtgLhCs5/aDRr+1h4t4Sracc2YtyLCOZQhAcWqOF/DoBihI8EIbgpTV/Xgh9N5Y3hKVsms/7HYEZOLW16EMj0qq0G4f/zfw6n1cDemUPjnzgGHS8NzF0NoHAf0T4scGq/FQffZTJ5zIdDyE9xrBPAHZJ5MlsJ9fSK7N20aOPqf/kj6PSupszIDqEZZFZj7DVaQpF0xwW8H0FbY/x2KetQnUVhwm8fBZWLkDdQeUW1acOSKlKDTHYp+/ZHn1eWFbjfGnmrKJA5mpQ0d/22/b0/0Cj1aYcPGSw+Jmxs7mi7XyfyH8snCXj2tvYayucLONmwFxrdcDwwZBL26z8ifzE9EjzD3Of+HoHgJU/7P5sM10+EQOfLVSlV/v/936f8gxa5JEHG6mdZdiMs9/8KQ3N/Bma1av0O5eTg6URd/fx1MRqGX8F7GJ61SldB38g9UPUHqUfagmLEvxPZBnIuJGQtUYKXWL3TU5sunuJNNF9roF3b3hm1IBVqN9Gditgp3dB8VFNxaDkOZqiTNTE7ITRcxet8UqU2Q7nVtoScumxHN0oijeXK3iQi4gOqfvfLAHM05DSR2kuPux/HOvjgMwZBifGFV049jj4epbeGNmDD9Ee1KYmWosUDcpxFvFnr6MF7XfWO5mBiOOr1isWgKNapY/ICNyYoLUUdMwm9XBK97b0Oig4nwDgZW+Lqn1/OLjHXsAz6sy4fsehi8IV3ENk2Lwt+LI6fqpPcuM3gBNtYNMMG+Hhx48766fRd75e39br9VWNtR6vCFezgTTAIoaKOzEHV74VWs9KWD/a497us+f7roCyxG5jPXdE1EM+2pmK41XxQeJ5XrC7gtjfnDV+lcXh/HqgfoUYOuFEg535SxnbCLQxnOD07SZJ+8jR0vREG5gG2h9CUyOx10MLEDarj9ARNbyRx50PtpSCeE8gfx9ZA/5epigfHQPxZsgpfk5Foas9vVMghnJxUAaDaJkZB9GyXajmTs2lFElXcrercJqqFaH1YE2vGO6MnXY5U8mE6CUa+AZ3Z6kIU4/22HBf6qHYU+j4s1cDHr9L1mY62z2MYSmZdX9kgAqefoc7bdG5pZyH9Vzsld+zC2lbbiKQflFcF1I9lqoNVDPteN+x1ES+x4U7JzhoOd7ZJmOZdZrajy1vp4cvphDNJAVYf0rPn+3IZpk+9gjyLzi6Ijdj9s/mu3zB74jNXw77sJ4V/c5/m2vSnWoEpqiYrxT8KJR4WOCgDQCnAoFpzNvw21obXHrUiRK8TJMRYyK0NSCyNyr6wgW3atgL0QpzMD0XdlZWNjD45L1R/J4ZQrgA3zAHFabOb7UzYtFubLMzNUfvmdW3Hebog6dnrfWC+kF3vw=="};
 const $=id=>document.getElementById(id);
 for(const [id,l] of [["opd",["500","600","700","800","900","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["hb",["500","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["ci",["500,000","1,000,000","2,000,000","3,000,000"]]])
  $(id).innerHTML='<option value="-">ไม่เอา</option>'+l.map(v=>`<option>${v}</option>`).join('');
@@ -106,6 +106,11 @@ function draw(sexCode,age,opd,hb,ci,prem,plans){
  g.fillStyle=lineC;for(const [x,yy,w,h] of borders){g.fillRect(x-1,yy-1,w+2,2);g.fillRect(x-1,yy+h-1,w+2,2);g.fillRect(x-1,yy-1,2,h+2);g.fillRect(x+w-1,yy-1,2,h+2)}
  return c;
 }
+// code comes from the private link (#k=...) or from this device after one successful use
+let saved='';
+try{saved=new URLSearchParams(location.hash.slice(1)).get('k')||localStorage.getItem('nongCode')||''}catch{}
+function askCode(ask){$('codeBox').hidden=!ask;$('code').required=ask}
+if(saved)askCode(false);
 $('f').onsubmit=async e=>{
  e.preventDefault();$('err').textContent='';$('msg').textContent='';$('out').innerHTML='';
  const sex=$('sex').value,mon=+$('mon').value||0,age=Math.floor(+$('age').value)+(mon>6?1:0);
@@ -113,7 +118,9 @@ $('f').onsubmit=async e=>{
  if(!plans.length){$('err').textContent="เลือกอย่างน้อย 1 แผน";return}
  if(age<11||age>70){$('err').textContent=`อายุประกัน ${age} ปี อยู่นอกเกณฑ์ 11-70 ปี ไม่ออกข้อเสนอ`;return}
  if($('job').value!=="1"){$('err').textContent="อาชีพขั้น 3-4 ยังไม่เปิดบริการ กรุณาติดต่อคุณไอซ์";return}
- let R;try{R=await rates($('code').value.trim().toUpperCase())}catch{$('err').textContent="รหัสทีมไม่ถูกต้อง";return}
+ const used=(saved||$('code').value).trim().toUpperCase();
+ let R;try{R=await rates(used)}catch{$('err').textContent="รหัสทีมไม่ถูกต้อง";saved='';try{localStorage.removeItem('nongCode')}catch{}askCode(true);return}
+ try{localStorage.setItem('nongCode',used)}catch{}
  const opd=$('opd').value,hb=$('hb').value,ci=$('ci').value,extra=[opd,hb,ci].some(x=>x!=="-");
  const prem=extra?["","",""]:premiums(R,sex,age);
  const url=draw(sex,age,opd,hb,ci,prem,plans).toDataURL('image/jpeg',0.95);
