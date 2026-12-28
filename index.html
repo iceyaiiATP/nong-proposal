@@ -1,0 +1,126 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>น้องข้อเสนอ • ทำภาพข้อเสนอสุขภาพ</title>
+<style>
+body{font-family:-apple-system,"Thonburi","Leelawadee UI","Noto Sans Thai",sans-serif;margin:0;background:#eef4fa;color:#14263c}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:22px;margin:8px 0 2px}p{margin:4px 0}
+form{background:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:14px;font-weight:600}input,select{width:100%;box-sizing:border-box;font-size:16px;padding:9px;margin-top:4px;border:1px solid #a6c9e8;border-radius:8px;background:#fff}
+.full{grid-column:1/-1}button,a.btn{font-size:17px;font-weight:700;background:#006db6;color:#fff;border:0;border-radius:8px;padding:12px;text-align:center;text-decoration:none;display:block}
+#msg{margin:12px 0;font-size:14px;white-space:pre-line}#err{color:#b5172b}img{width:100%;border-radius:8px;margin-top:10px}
+</style></head><body><main>
+<h1>น้องข้อเสนอ</h1><p>เหมาจ่าย 1 / 8 / 15 ล้าน • สัญญาหลัก 99/20 ทุน 200,000</p>
+<p style="font-size:13px;color:#b5172b">ไม่ต้องกรอกชื่อหรือข้อมูลลูกค้า</p>
+<form id="f">
+<label class="full">รหัสทีม<input id="code" type="password" autocomplete="current-password" required></label>
+<label>เพศ<select id="sex"><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
+<label>อาชีพ<select id="job"><option value="1">ขั้น 1-2</option><option value="3">ขั้น 3-4</option></select></label>
+<label>อายุ (ปี)<input id="age" type="number" min="10" max="70" inputmode="numeric" required></label>
+<label>กับอีก (เดือน)<input id="mon" type="number" min="0" max="11" value="0" inputmode="numeric"></label>
+<label>OPD (บาท/ครั้ง)<select id="opd"></select></label>
+<label>ชดเชยนอน รพ. (บาท/วัน)<select id="hb"></select></label>
+<label class="full">โรคร้าย CI48<select id="ci"></select></label>
+<div class="full" style="font-size:14px;font-weight:600">แผนที่จะแสดงในแผ่น<div style="display:flex;gap:16px;margin-top:6px;font-weight:400">
+<label><input type="checkbox" name="plan" id="pA" value="1" checked style="width:auto"> A 1 ล้าน</label><label><input type="checkbox" name="plan" id="pB" value="2" checked style="width:auto"> B 8 ล้าน</label><label><input type="checkbox" name="plan" id="pC" value="3" checked style="width:auto"> C 15 ล้าน</label></div></div>
+<button class="full">ทำภาพข้อเสนอ</button>
+</form>
+<div id="err"></div><div id="msg"></div><div id="out"></div>
+</main>
+<script>
+const DATA={"salt":"QvUkQSPMLNM43zWJ/x7gEA==","iv":"0OlNHSCKwf/8wmEz","iter":600000,"ct":"nrBU8zRj/TxHAV+NvVBo9hoaI50GdanuihsoSLtvI3DcLbhtydbow/rs9M/qlzWQqTSQulN15GFT8xsaa13k0eq+yf5JlLNRxmx72uzN8Fe1hF91DNI39Yl1CIKS3pzwYx2NWKkjTv1B5KE5tzDj36LVh4MuYHWzYn6SMLLA4nnKX6kkfVYCccKq8nu95Lb7s+26LOEGfnwhngP9HGpoa8Vb97PK2JL6OryBp6anDUpkrOJ1qquCT+43KwfIC4CgxeOOxmJAFGlabIJ28LpsCQYIVVgYJFVSl7p9SKlff25R7M08kR/ulOEaLt+A85G6B5KQCb3hrYcjWL0iPgPicbhjhwCJEB16+oc+geiod8vtLBlM44TZ/1/3C8+fuGBN8SexVNgtQ3OP5/NCE5UAvovRGCuC90TZX8ovnOEVkEzDFoQ8j63CREKotFIwQKTM5StokWXqK49QrS7D6M/xFA2RFUxo23sW/3fnt5AOHxqbcWF2NEqFopZxtHeRlcdIhwilKA3xHhr+7UQCEKFH70Iqoub7rfH9o89i13+WGylcPpws0EDEAZF2g0yQ2OfFrwyqW7pkqD0yw+dke1vnm/rVrPqz7l/255r0WaxyAXTwRHymZ8d91LhPop9DpRQ6Q/eisHlegWtyxwiKH8Qu2CKoriTzAs842Q3wVxiO2YbntxKNpSWIhJKJHKJ9sWIhwnQd6Xhl6EGYdUmocjjiXygVfqpVvwpTFt3NqdoCPSxIgVjApCh9mHwFz/tdXwKb1w2F3RYlUfUfPIWwz8U2vHDfpyDtNsYpG8g+i/tCJ3DkO3vzGbXUlPTiWaUWK4lpTC9sVlvHmHJJkwq3via8eAp4n/HB3Cl1HkwxaCh2zeV4Zj/Q60K07kfbbjEv49GcC99TawufAN1yI0OUs5VSEBg5rJrGAV+Qi2tVSEb7NHHAxvDIUbKCiSDfQLwe1xfc8TYQZxDIY6aWv555Wd4VZhpDZp2BI1yWFBO1c7pispTAYPeq6TN2ItvnU5iRdMhmd3U5SxYqMjKSTwAGl9bwEVAbJa/iB3CQSku7NfwPC6ctdJdzex459GgSqTdhPPqbxjzfTnsbk42+EEYZbd7833Pv0G5LcuKCYq5Yf1Ce6CWJAzWEyeUN7BW3jVQCqEk6HpDOTqJCDGKvIIXchM1SD66qlFycayKS5n9ryRwmrRu1yi8ubz3Onp3wpYlx2HjE/49fsqTY42NRZLNjtGs4RsPhwknlOic8fTj2bUeTOTmi3ZGOGZstbsgbVwiO9EWVXVIXWSEktXPO4xoQgrCAj+LEv7XeDomDwtBhcydXL8rFYhzJaVG3CRtQ1r0WUm50HNb1DQP/QlOAxk1Dfkf8OrCsYLZ0hw+ZuoIwPR2N2s8Evp3Vb7gN5BAVHZ8h6QY2XvhSAr1C0rJJ/tgOOlcgwEOec+0hFOWGIhZK54WA7vsUmGaUFR9iX/ytPQgP43jhfVhs3+qs8sbYkJI3jlx9nirWp7XB+hdd0w4ZGb/gAZWYbQR8s8jUvVMcfCLSwuIgBzkUAwNccWy2MlX4FGBJOT8OK4Se/zEAUQmNm4pY2HKTZDxiLwDEn0FTCe+j0BWMoi1hB/xwgq8whmIwvDsWee/tcbzw9yNKwnYrnMljTxGoQN9esUAECDfgNb0S70YfEYVCiBN4qZLwcmDEwVLiKv8UQIrU0YRmyTevnQStdvxGfNaKe2YpQ8wOWuXY56kAmQNn1QR0RZ4BLuVvXXlauGtvvZU1UDhLZ1nG8VfcEHjfD2OwDkBMgB8cfGuez0dJNIRROwu3jR9XLhMfevsKBPObgqPwQCycPKXaaTQShGPtkZTmyB35rSr4isKvVq6mXjcdgdOSzVYTlU7S6J796zEgDuEhjk/YvZkq0iNv8U2k47tNQQSyg0/+c4l5mQK9wQ4oL76OPnL5Xh3QgP/HVK0d9e3NRgacgqX/DPKnoTy+wp8so5pcASr+XCX7gGPv3XIsVBXLmA=="};
+const $=id=>document.getElementById(id);
+for(const [id,l] of [["opd",["500","600","700","800","900","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["hb",["500","1,000","1,500","2,000","2,500","3,000","3,500","4,000"]],["ci",["500,000","1,000,000","2,000,000","3,000,000"]]])
+ $(id).innerHTML='<option value="-">ไม่เอา</option>'+l.map(v=>`<option>${v}</option>`).join('');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function rates(code){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(DATA.salt),iterations:DATA.iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(DATA.iv)},key,b64(DATA.ct))));
+}
+// bands: [upper age, value]
+const band=(t,a)=>t.find(x=>a<=x[0])[1];
+function premiums(R,sex,age){
+ const main=Math.round(R.main[sex][age-11]*200);
+ const a=age>=70?null:band(R.sk[sex],age), dc=band(R.dc[sex],age);
+ return [a,dc[0],dc[1]].map(h=>h==null?"":(main+h).toLocaleString('en-US'));
+}
+// same layout as plans-1-8-15.swift
+function draw(sexCode,age,opd,hb,ci,prem,plans){
+ const blue='#006DB6',lab1='#A6C9E8',lab2='#DCE7F5',green='#C5E0B4',ink='#14263C',red='#B5172B',lineC='#52657A',white='#FFFFFF';
+ const W=1600,x0=32,x1=608,x3=1568,ops=[],borders=[];let g,y=124;
+ const font='-apple-system, BlinkMacSystemFont, "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif';
+ function text(s,x,yy,w,h,size,color,weight=500,center=true){
+  g.fillStyle=color;let z=size;g.font=`${weight} ${z}px ${font}`;
+  while(g.measureText(s).width>w&&z>10){z--;g.font=`${weight} ${z}px ${font}`}
+  g.textBaseline='middle';g.textAlign=center?'center':'left';g.fillText(s,center?x+w/2:x,yy+h/2);
+ }
+ function cell(x,yy,w,h,fill){ops.push(()=>{g.fillStyle=fill;g.fillRect(x,yy,w,h)});borders.push([x,yy,w,h])}
+ function value(x,yy,w,h,main,fill=white,size=27,weight=500){cell(x,yy,w,h,fill);ops.push(()=>text(main,x+8,yy,w-16,h,size,ink,weight))}
+ function bandRow(s){const t=y;cell(x0,t,x3-x0,54,blue);ops.push(()=>text(s,x0,t,x3-x0,54,29,white,700));y+=54}
+ function label(t,n,fill,h,at){cell(x0,at,x1-x0,h,fill);ops.push(()=>{const w=x1-x0-18;
+  if(n){const top=at+(h-66)/2;text(t,x0+12,top,w,38,27,ink,600,false);text(n,x0+12,top+39,w,28,21,red,400,false)}
+  else text(t,x0+12,at,w,h,27,ink,600,false)})}
+ const cw=960/plans.length,px=col=>608+plans.indexOf(col)*cw;
+ function v(col,dy,h,main){if(plans.includes(col))value(px(col),y+dy,cw,h,main)}
+ function lines(col,h,items){if(!plans.includes(col))return;const x=px(col),w=cw,t=y;cell(x,t,w,h,white);ops.push(()=>{let yy=t+h/2-items.length*20;for(const s of items){text(s,x+8,yy,w-16,40,27,ink);yy+=40}})}
+ function row(t,n,fill,h,vals){label(t,n,fill,h,y);vals.forEach((c,i)=>v(i+1,0,h,c));y+=h}
+ function labels(ts,fill,h){ts.forEach((t,i)=>label(t[0],t[1],fill,h,y+i*h))}
+ const w30="เจ็บป่วยรอ 30 วันนับจากเริ่มคุ้มครอง";
+ const sex=sexCode==="M"?"ชาย":"หญิง";
+ ops.push(()=>{text(`ข้อเสนอประกันสุขภาพเหมาจ่าย   •   ${sex} อายุ ${age} ปี`,0,18,W,56,40,ink,700);
+  text(`${sexCode}${age}-01   •   ${plans.length>1?'เปรียบเทียบ':''}${plans.includes(1)?'แผนสบายกระเป๋า':''}${plans.includes(1)&&plans.length>1?' และดับเบิล แคร์':''}${plans.includes(1)?'':'แผนดับเบิล แคร์'}`,0,76,W,34,23,ink,400)});
+ bandRow("ตารางเปรียบเทียบผลประโยชน์  •  สัญญาหลัก 99/20  •  หน่วยเป็นบาท");
+ row("รายละเอียด",null,lab1,53,["แผน A","แผน B","แผน C"]);
+ row("แผนสุขภาพเหมาจ่าย",w30,lab1,76,["1 ล้านบาท","8 ล้านบาท","15 ล้านบาท"]);
+ row("ทุนประกันชีวิตที่ขอ",null,lab2,53,["200,000","200,000","200,000"]);
+ bandRow("ผลประโยชน์ผู้ป่วยใน");
+ labels([["หมวด 1   ค่าห้องพักผู้ป่วยใน"],["ค่าห้อง"],["ค่าอาหาร"]],lab1,53);
+ v(1,0,159,"2,000 / วัน");v(2,0,159,"3,000");v(3,0,159,"6,000");y+=159;
+ labels([["ค่าบริการพยาบาล"],["ค่าห้อง ICU"]],lab1,53);
+ v(1,0,53,"500 / วัน");v(1,53,53,"จ่ายตามจริง");v(2,0,106,"จ่ายตามจริง");v(3,0,106,"จ่ายตามจริง");y+=106;
+ row("หมวด 2   ค่าแพทย์เยี่ยมไข้ (บาท/วัน)",null,lab2,53,["1,000","2,000","4,000"]);
+ row("หมวด 3   ค่ายากลับบ้าน",null,lab1,53,["1,000","20,000","30,000"]);
+ labels([["หมวด 4   ค่าธรรมเนียมและค่ารักษาพยาบาล"],["ค่ายาและอุปกรณ์ทางการแพทย์"],["ค่ารถพยาบาล"],["ค่าผ่าตัด"],["ค่าห้องผ่าตัด"],["ค่าวางยาสลบ"],["ค่าวินิจฉัยโรคด้วยรังสี"]],lab2,53);
+ const lim=["1,000,000","8,000,000","15,000,000"];
+ lim.forEach((m,i)=>lines(i+1,371,["จ่ายตามจริงไม่เกิน",`${m} / ปี`]));y+=371;
+ bandRow("ผลประโยชน์ผู้ป่วยนอก");
+ row("OPD ทั่วไป (บาท/ครั้ง • 30 ครั้ง/ปี)","ระยะรอคอย 30 วัน",lab1,76,[opd,opd,opd]);
+ row("ติดตามอาการหลังออกจากโรงพยาบาล",w30,lab2,76,["-","จ่ายตามจริง ไม่เกิน 2 ครั้ง","จ่ายตามจริง ไม่เกิน 2 ครั้ง"]);
+ labels([["เคมีบำบัด ล้างไต ฉายแสง",w30],["อุบัติเหตุภายใน 24 ชั่วโมง","คุ้มครองทันทีเมื่อสัญญาเริ่มมีผล"]],lab2,76);
+ lim.forEach((m,i)=>lines(i+1,152,["จ่ายตามจริงไม่เกิน",`${m} / ปี`]));y+=152;
+ bandRow("ผลประโยชน์เงินชดเชย");
+ row("HB • ชดเชยนอนโรงพยาบาล (บาท/วัน)",w30,lab1,76,[hb,hb,hb]);
+ labels([["CI48 • ชดเชยโรคร้ายแรง","รอ 60 วันเฉพาะข้อ 2.1.1–2.1.5, 2.1.9 และ 2.2"],["CB • ชดเชยโรคมะเร็ง","ระยะรอคอย 60 วัน"]],lab2,76);
+ for(const i of [1,2,3])v(i,0,152,ci);y+=152;
+ bandRow("ตรวจสุขภาพและวัคซีน • วงเงินรวมต่อปี");
+ labels([["ตรวจสุขภาพ","แผน B และ C • สัญญามีผลต่อเนื่องเกิน 12 เดือน"],["วัคซีน","แผน B และ C • สัญญามีผลต่อเนื่องเกิน 12 เดือน"]],lab1,76);
+ v(1,0,76,"-");v(1,76,76,"-");v(2,0,152,"1,000 / ปี");v(3,0,152,"2,500 / ปี");y+=152;
+ bandRow("สรุปวงเงินค่ารักษาพยาบาลต่อปี");
+ labels([["วงเงินค่ารักษาพยาบาล"],["วงเงินกรณีโรคร้ายแรงตามเงื่อนไขแผน"]],lab2,53);
+ v(1,0,106,"1,000,000");v(2,0,53,"8,000,000");v(2,53,53,"16,000,000");v(3,0,53,"15,000,000");v(3,53,53,"30,000,000");y+=106;
+ label("เบี้ยประกันที่ต้องชำระ (บาท/ปี)",null,green,86,y);
+ for(const i of plans)value(px(i),y,cw,86,prem[i-1],green,30,700);
+ y+=86;const noteY=y+14;
+ ops.push(()=>text("* เบี้ยประกันสุขภาพสามารถปรับเบี้ยได้ตามเกณฑ์อายุทุก 5 ปี (ยกเว้นประกันโรคร้าย ปรับทุกปี)",0,noteY,W,34,23,red,400));
+ const c=document.createElement('canvas');c.width=W;c.height=Math.floor(noteY+56);g=c.getContext('2d');
+ g.fillStyle=white;g.fillRect(0,0,W,c.height);ops.forEach(f=>f());
+ g.fillStyle=lineC;for(const [x,yy,w,h] of borders){g.fillRect(x-1,yy-1,w+2,2);g.fillRect(x-1,yy+h-1,w+2,2);g.fillRect(x-1,yy-1,2,h+2);g.fillRect(x+w-1,yy-1,2,h+2)}
+ return c;
+}
+$('f').onsubmit=async e=>{
+ e.preventDefault();$('err').textContent='';$('msg').textContent='';$('out').innerHTML='';
+ const sex=$('sex').value,mon=+$('mon').value||0,age=Math.floor(+$('age').value)+(mon>6?1:0);
+ const plans=[['pA',1],['pB',2],['pC',3]].filter(p=>$(p[0]).checked).map(p=>p[1]);
+ if(!plans.length){$('err').textContent="เลือกอย่างน้อย 1 แผน";return}
+ if(age<11||age>70){$('err').textContent=`อายุประกัน ${age} ปี อยู่นอกเกณฑ์ 11-70 ปี ไม่ออกข้อเสนอ`;return}
+ if($('job').value!=="1"){$('err').textContent="อาชีพขั้น 3-4 ยังไม่เปิดบริการ กรุณาติดต่อคุณไอซ์";return}
+ let R;try{R=await rates($('code').value.trim().toUpperCase())}catch{$('err').textContent="รหัสทีมไม่ถูกต้อง";return}
+ const opd=$('opd').value,hb=$('hb').value,ci=$('ci').value,extra=[opd,hb,ci].some(x=>x!=="-");
+ const prem=extra?["","",""]:premiums(R,sex,age);
+ const url=draw(sex,age,opd,hb,ci,prem,plans).toDataURL('image/jpeg',0.95);
+ $('msg').textContent=[`อายุประกัน ${age} ปี`,
+  extra?"เลือกสัญญาเพิ่มเติม จึงเว้นช่องเบี้ยรวมไว้ ติดต่อคุณไอซ์เพื่อรับยอดรวม":"เบี้ยอ้างอิง: สัญญาหลักจากเอกสาร A99/20 (ต.ค. 2026) สุขภาพจากแฟ้มขายปี 2024",
+  (!extra&&age>=70&&plans.includes(1))?"แผน A อายุ 70 รับเฉพาะต่ออายุ จึงเว้นว่าง":"",
+  "ต้องเทียบใบเสนอราคาบริษัทก่อนเสนอลูกค้า"].filter(Boolean).join('\n');
+ $('out').innerHTML=`<a class="btn" download="${sex}${age}.jpg" href="${url}">ดาวน์โหลด JPG</a><img alt="ภาพข้อเสนอ" src="${url}">`;
+};
+</script></body></html>
